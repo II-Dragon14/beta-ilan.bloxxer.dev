@@ -81,7 +81,7 @@ nav{position:sticky;top:14px;z-index:100;max-width:1120px;margin:14px auto 0;pad
 
 /* projects */
 .projects{max-width:1120px;margin:0 auto;padding:0 24px 24px;display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
-.project{flex:0 0 250px;width:250px;aspect-ratio:1/1;position:relative;padding:22px;background:var(--cc);color:var(--co);border-radius:36px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;animation:projectIn .8s var(--spring) both;animation-delay:calc(var(--i,0)*90ms + 450ms);transition:transform .45s var(--spring),border-radius .5s var(--spring),box-shadow .35s}
+.project{flex:0 0 250px;width:250px;aspect-ratio:1/1;position:relative;padding:22px;--cc:color-mix(in srgb,var(--c) 22%,#fff);--co:color-mix(in srgb,var(--c) 14%,#1f1f1f);--ci:var(--c-on,#fff);background:var(--cc);color:var(--co);border-radius:36px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;animation:projectIn .8s var(--spring) both;animation-delay:calc(var(--i,0)*90ms + 450ms);transition:transform .45s var(--spring),border-radius .5s var(--spring),box-shadow .35s}
 .project:nth-child(3n+2){border-radius:28px 64px 28px 64px}
 .project:nth-child(3n){border-radius:64px 28px 64px 28px}
 .project::before{content:'';position:absolute;width:190px;height:190px;right:-60px;top:-70px;border-radius:50%;background:var(--c);opacity:.14;transition:transform .6s var(--spring),opacity .3s}
@@ -90,20 +90,15 @@ nav{position:sticky;top:14px;z-index:100;max-width:1120px;margin:14px auto 0;pad
 .project:nth-child(3n):hover{border-radius:36px;transform:translateY(-8px) rotate(-1.6deg)}
 .project:hover::before{transform:scale(2.4);opacity:.2}
 .project:active{transform:scale(.96)}
-.project-icon{width:58px;height:58px;border-radius:20px;background:var(--c);color:var(--ci,#fff);display:grid;place-items:center;font-size:30px;line-height:1;position:relative;transition:transform .5s var(--spring),border-radius .4s}
+.project-icon{width:58px;height:58px;border-radius:20px;background:var(--c);color:var(--ci);display:grid;place-items:center;font-size:30px;line-height:1;position:relative;transition:transform .5s var(--spring),border-radius .4s}
 .project:hover .project-icon{transform:rotate(-12deg) scale(1.15);border-radius:50%}
-.project-badge{position:absolute;top:20px;right:20px;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--c);color:var(--ci,#fff);transform:rotate(6deg);animation:wiggle 3.2s ease-in-out infinite}
+.project-badge{position:absolute;top:20px;right:20px;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--c);color:var(--ci);transform:rotate(6deg);animation:wiggle 3.2s ease-in-out infinite}
 .project-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;position:relative}
 .project-name{font-family:var(--disp);font-size:23px;font-weight:800;letter-spacing:-.025em;line-height:1.1}
 .project-desc{margin-top:5px;font-size:13px;font-weight:500;opacity:.78;line-height:1.4}
-.project .arr{width:40px;height:40px;font-size:17px;background:var(--c);color:var(--ci,#fff)}
+.project .arr{width:40px;height:40px;font-size:17px;background:var(--c);color:var(--ci)}
 .project:hover .arr{transform:translateX(4px) rotate(-45deg) scale(1.18)}
 
-/* per-colour roles */
-.b{--c:var(--blue);--cc:var(--blue-c);--co:var(--blue-on)}
-.r{--c:var(--red);--cc:var(--red-c);--co:var(--red-on)}
-.y{--c:var(--yellow);--cc:var(--yellow-c);--co:var(--yellow-on);--ci:var(--yellow-on)}
-.g{--c:var(--green);--cc:var(--green-c);--co:var(--green-on)}
 
 /* footer */
 footer{max-width:1120px;margin:32px auto 0;padding:0 24px 48px}
@@ -161,7 +156,7 @@ footer{max-width:1120px;margin:32px auto 0;padding:0 24px 48px}
   </header>
 
   <section class="projects" aria-label="Projects">
-    <a class="project b" href="/sky-watch/index.html" title="Live weather and sky conditions">
+    <a class="project" style="--c:#7cc8ff;--c-on:#04121c" href="/sky-watch/index.html" title="Live weather and sky conditions">
       <div class="project-icon"><iconify-icon icon="ph:cloud-sun-duotone"></iconify-icon></div>
       <div class="project-foot">
         <div><div class="project-name">Sky-Watch</div><div class="project-desc">Live weather app</div></div>
@@ -169,7 +164,7 @@ footer{max-width:1120px;margin:32px auto 0;padding:0 24px 48px}
       </div>
     </a>
 
-    <a class="project r" href="/tube-route/index.html" title="Plan any London tube journey live">
+    <a class="project" style="--c:#f0443f;--c-on:#ffffff" href="/tube-route/index.html" title="Plan any London tube journey live">
       <div class="project-icon"><iconify-icon icon="ph:train-duotone"></iconify-icon></div>
       <div class="project-foot">
         <div><div class="project-name">Tube-Route</div><div class="project-desc">Live tube journey planner</div></div>
@@ -177,7 +172,7 @@ footer{max-width:1120px;margin:32px auto 0;padding:0 24px 48px}
       </div>
     </a>
 
-    <a class="project y" href="/tube-quiz" title="Name the Tube lines you would take between two stations">
+    <a class="project" style="--c:#a78bfa;--c-on:#140a2e" href="/tube-quiz" title="Name the Tube lines you would take between two stations">
       <span class="project-badge">New</span>
       <div class="project-icon"><iconify-icon icon="ph:compass-duotone"></iconify-icon></div>
       <div class="project-foot">
@@ -186,7 +181,7 @@ footer{max-width:1120px;margin:32px auto 0;padding:0 24px 48px}
       </div>
     </a>
 
-    <a class="project g" href="/cipher/index.html" title="Encode and decode messages with classic ciphers">
+    <a class="project" style="--c:#5ee3a1;--c-on:#04130b" href="/cipher/index.html" title="Encode and decode messages with classic ciphers">
       <div class="project-icon"><iconify-icon icon="ph:lock-key-duotone"></iconify-icon></div>
       <div class="project-foot">
         <div><div class="project-name">Cipher</div><div class="project-desc">Encode and decode ciphers</div></div>
@@ -194,7 +189,7 @@ footer{max-width:1120px;margin:32px auto 0;padding:0 24px 48px}
       </div>
     </a>
 
-    <a class="project b" href="/vocab" title="Latin vocabulary quizzes for Suburani Book 1">
+    <a class="project" style="--c:#e8845a;--c-on:#1a0b05" href="/vocab" title="Latin vocabulary quizzes for Suburani Book 1">
       <div class="project-icon"><iconify-icon icon="ph:bank-duotone"></iconify-icon></div>
       <div class="project-foot">
         <div><div class="project-name">Suburani vocab</div><div class="project-desc">Latin vocabulary tester</div></div>
@@ -202,7 +197,7 @@ footer{max-width:1120px;margin:32px auto 0;padding:0 24px 48px}
       </div>
     </a>
 
-    <a class="project r" href="/gito" title="A git command-line tool: add, commit and push in one go">
+    <a class="project" style="--c:#f5c542;--c-on:#1a1200" href="/gito" title="A git command-line tool: add, commit and push in one go">
       <div class="project-icon"><iconify-icon icon="ph:rocket-launch-duotone"></iconify-icon></div>
       <div class="project-foot">
         <div><div class="project-name">gito</div><div class="project-desc">Git add, commit and push in one</div></div>
@@ -210,7 +205,7 @@ footer{max-width:1120px;margin:32px auto 0;padding:0 24px 48px}
       </div>
     </a>
 
-    <a class="project y" href="/countdown" title="Make a countdown and share the link">
+    <a class="project" style="--c:#a3e635;--c-on:#0f1a02" href="/countdown" title="Make a countdown and share the link">
       <span class="project-badge">New</span>
       <div class="project-icon"><iconify-icon icon="ph:hourglass-medium-duotone"></iconify-icon></div>
       <div class="project-foot">
@@ -219,7 +214,7 @@ footer{max-width:1120px;margin:32px auto 0;padding:0 24px 48px}
       </div>
     </a>
 
-    <a class="project g" href="/key-smith" title="Pick Windows tweaks and download a .reg file">
+    <a class="project" style="--c:#7cc8ff;--c-on:#04121c" href="/key-smith" title="Pick Windows tweaks and download a .reg file">
       <span class="project-badge">New</span>
       <div class="project-icon"><iconify-icon icon="ph:wrench-duotone"></iconify-icon></div>
       <div class="project-foot">
@@ -228,7 +223,7 @@ footer{max-width:1120px;margin:32px auto 0;padding:0 24px 48px}
       </div>
     </a>
 
-    <a class="project b" href="/quickcode/index.html" title="A terminal tool for git, GitHub and installs, with replayable codes">
+    <a class="project" style="--c:#b794ff;--c-on:#140a2b" href="/quickcode/index.html" title="A terminal tool for git, GitHub and installs, with replayable codes">
       <span class="project-badge">New</span>
       <div class="project-icon"><iconify-icon icon="ph:terminal-window-duotone"></iconify-icon></div>
       <div class="project-foot">
@@ -237,7 +232,7 @@ footer{max-width:1120px;margin:32px auto 0;padding:0 24px 48px}
       </div>
     </a>
 
-    <a class="project r" href="/hanzi-check/index.html" title="Chinese character stroke order, pinyin and sentence translation">
+    <a class="project" style="--c:#f0443f;--c-on:#ffffff" href="/hanzi-check/index.html" title="Chinese character stroke order, pinyin and sentence translation">
       <span class="project-badge">New</span>
       <div class="project-icon"><iconify-icon icon="ph:pen-nib-duotone"></iconify-icon></div>
       <div class="project-foot">
