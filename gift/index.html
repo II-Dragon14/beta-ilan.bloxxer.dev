@@ -57,7 +57,7 @@
       margin-bottom: 0.9rem;
     }
     .popup-message {
-      font-size: 1.4rem;
+      font-size: 1.45rem;
       font-weight: 700;
       margin: 0 0 1.4rem;
       line-height: 1.35;
@@ -72,16 +72,9 @@
       font-weight: 700;
       cursor: pointer;
       width: 100%;
-      transition: background 0.15s ease, opacity 0.15s ease;
     }
-    button:hover:not(:disabled) {
+    button:hover {
       background: #ca8a04;
-    }
-    button:disabled {
-      background: #64748b;
-      color: #e2e8f0;
-      cursor: not-allowed;
-      opacity: 0.8;
     }
 
     /* Viewport-sized video layer with no controls or click interactions */
@@ -100,21 +93,19 @@
     #prank-video.active {
       display: block;
     }
-
-    /* Hide native browser video controls in WebKit/Blink just in case */
     #prank-video::-webkit-media-controls,
     #prank-video::-webkit-media-controls-enclosure {
       display: none !important;
     }
 
-    /* "Haha you got rickrolled" banner */
+    /* "Haha you got rickrolled" banner (delayed by 2s after click) */
     .reveal-banner {
       display: none;
       position: fixed;
       top: 1.5rem;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.82);
+      background: rgba(15, 23, 42, 0.85);
       border: 2px solid #eab308;
       color: #fefce8;
       padding: 0.85rem 1.75rem;
@@ -160,7 +151,7 @@
     <div class="popup-box">
       <div class="popup-badge">Season's Greetings</div>
       <p class="popup-message" id="popup-text">This is a Christmas present for you!</p>
-      <button id="ok-btn" type="button" disabled>OK (2s)</button>
+      <button id="ok-btn" type="button">OK</button>
     </div>
   </div>
 
@@ -177,26 +168,10 @@
     // Disable right-click menu on the page
     document.addEventListener("contextmenu", (e) => e.preventDefault());
 
-    // 2-second countdown before OK becomes clickable
-    let remainingSeconds = 2;
-    const countdownTimer = setInterval(() => {
-      remainingSeconds -= 1;
-      if (remainingSeconds > 0) {
-        okBtn.textContent = `OK (${remainingSeconds}s)`;
-      } else {
-        clearInterval(countdownTimer);
-        okBtn.disabled = false;
-        okBtn.textContent = "OK";
-      }
-    }, 1000);
-
     okBtn.addEventListener("click", async () => {
-      if (okBtn.disabled) return;
-
+      // Hide Christmas popup and start loading/playing video right away
       popup.classList.add("hidden");
       video.classList.add("active");
-      revealBanner.classList.add("active");
-
       video.controls = false;
       video.muted = false;
       video.volume = 1.0;
@@ -206,6 +181,11 @@
       } catch (err) {
         video.play().catch(() => {});
       }
+
+      // Wait 2 seconds for video to load/appear before showing "Haha you got rickrolled"
+      setTimeout(() => {
+        revealBanner.classList.add("active");
+      }, 2000);
     });
   </script>
 </body>
