@@ -632,8 +632,7 @@ footer{max-width:1120px;margin:32px auto 0;padding:0 24px 48px}
                 }
             }
             document.addEventListener('pointerdown', e => {
-                const big = e.target.closest('#code-tag, .btn-primary');
-                burst(e.clientX, e.clientY, big ? 24 : 10, big ? 1.5 : 1);
+                if (e.target.closest('#code-tag')) burst(e.clientX, e.clientY, 24, 1.5);
             });
 
             // hero "code." scrambles like a cipher when you hover it

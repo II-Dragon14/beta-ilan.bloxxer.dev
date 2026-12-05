@@ -280,8 +280,7 @@ document.querySelectorAll('.project').forEach(function(c,i){c.style.setProperty(
     }
   }
   document.addEventListener('pointerdown',function(e){
-    var big=e.target.closest&&e.target.closest('.tile');
-    burst(e.clientX,e.clientY,big?26:12,big?1.5:1);
+    if(e.target.closest&&e.target.closest('.tile:not(:last-child)'))burst(e.clientX,e.clientY,26,1.5);
   });
 })();
 </script>
